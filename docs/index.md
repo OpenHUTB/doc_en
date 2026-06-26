@@ -16,6 +16,8 @@ title: 主页
 
 ## 1. 简介 <span id="list"></span>
 
+[__DRiving eye VR__](./vr.md)
+
 [__涉水效果__](introduction.md) <span id="introduction"></span>
 
 
