@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Adding and using sound in Carla+DReyeVR - OpenHUTB 文档模板</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Adding and using sound in Carla+DReyeVR";
+        var mkdocs_page_input_path = "vr/Tutorials/Sounds.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> OpenHUTB 文档模板
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">首页</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../introduction/">涉水效果</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">OpenHUTB 文档模板</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Adding and using sound in Carla+DReyeVR</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/template/edit/master/docs/vr/Tutorials/Sounds.md" class="icon icon-github"> 在 GitHub 上编辑</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="adding-and-using-sound-in-carladreyevr">Adding and using sound in Carla+<code>DReyeVR</code></h1>
+<p>One of the first things you might notice when trying out <code>Carla</code> (all versions) is that there is absolutely no sound in the simulator. However, for our purposes, we are striving for an immersive experience with lots of feedback to a user about the world, and sound is a great way to add that. </p>
+<p>In this doc we'll go over how we added sound of the following:
+1. Vehicle engine revving
+2. Other vehicle sounds (gears/turn signals)
+3. Ambient world noise 
+4. Acknowledgements</p>
+<h2 id="engine-revving">Engine revving</h2>
+<p>One of the best feedback mechanisms for a user applying throttle is the roar of an engine as the RPM increases. 
+- Yes, we know, we're using a Tesla model for our ego-vehicle but giving it engine/gear noises... blasphemy!</p>
+<p>[<strong>CREDITS</strong>]Most of this section comes from this <a href="https://www.youtube.com/watch?v=-c-f1aaIOnU">very helpful guide on youtube</a> which is also available in <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12/">written form as an article</a>. We highly recommend taking a look at it to get step-by-step instructions and visuals for the following steps.</p>
+<h3 id="creating-the-sounds">Creating the sounds</h3>
+<p>(skip this step if you already have desired sound files for your engine)
+1. Download requisite software:
+   - <a href="https://lmms.io/">LMMS</a> (download for <a href="https://lmms.io/download#linux">Linux</a>/<a href="https://lmms.io/download#windows">Windows</a>/<a href="https://lmms.io/download#mac">Mac</a>) for creating music tracks
+2. Create 4 sounds, these correspond to when the engine is idle (1), running slowly (2), running normally (3), and running at max RPM (4)
+   - For all these tracks, we'll start with a sole TripleOscillator playing a constant C2 octave (4 beats should be fine). 
+      | Configuration                                                                                                                                                                                                                                                                                                | Visually                                                  |
+      | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+      | PM value for OSC1+OSC2  PM value for OSC2+OSC3  OSC1 volume of 60 OSC1 CRS of -4 OSC1 to use triangle wave  OSC2 CRS of -24  OSC3 CRS of -24  Image credits: <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12/">ContinueBreak</a> | <img alt="TripleOscillator" src="../../Figures/Sounds/triple_oscillator.jpg"> |
+   - Then we'll want to amplify this effect by adding an LMMS-type Amplifier from the FX-Mixer window and crank the volume to the max.
+   1. This works for the idle engine sound, nothing more to do here. The remaining drive sounds will gradually increase their CRS values.
+   2. For Drive1 change OSC1 CRS to 0, OSC2 CRS to -20, OSC3 CRS to -20.
+   3. For Drive2 change OSC1 CRS to 2, OSC2 CRS to -18, OSC3 CRS to -18.
+   4. For Drive3 change OSC1 CRS to 2, OSC2 CRS to -16, OSC3 CRS to -16.
+   - Feel free to tune the sounds however you'd like, these are the recommended numbers from the <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12/">guide mentioned earlier</a>
+3. Export all the sounds as <code>.wav</code> and make sure to enable the "Export as loop" to remove end silence.</p>
+<h3 id="looping-the-sounds-in-audacity">Looping the sounds in Audacity</h3>
+<p>(skip this step if your tracks already loop without discontinuities)
+1. Download requisite software
+   - <a href="https://www.audacityteam.org/">Audacity</a> (download for <a href="https://www.audacityteam.org/download/linux/">Linux</a>/<a href="https://www.audacityteam.org/download/windows/">Windows</a>/<a href="https://www.audacityteam.org/download/mac/">Mac</a>) for editing the audio tracks in post (ensure looping)
+2. Import each sound track individually to Audacity (we'll do this one-at-a-time)
+   1. When looping, you'll probably hear a sudden snap/click sound on every repeat, this is due to wave discontinuities
+3. We'll want to find where the sound starts/ends and make sure the wave approximately matches so as to have a continuous transition between repetitions.
+   1. This can be done by finding patterns from the beginning and cutting off the minimum amount from the track such that a new pattern would fit in as soon as the track ended.
+<img alt="Audacity" src="../../Figures/Sounds/audacity_wave.jpg">
+Image source: <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12/">ContinueBreak</a>
+1. After you cut all the tracks to be seamlessly loopable, export them to new <code>.wav</code>'s and these are ready to be taken in to the UE4 and used as vehicle noises.</p>
+<h3 id="applying-the-sounds-in-ue4">Applying the sounds in UE4</h3>
+<ol>
+<li>With all the desired tracks at our disposal, we'll import them all to the engine (big Import button in content-browser)</li>
+<li>Create a <strong>SoundCue</strong> asset (right-click in content browser -&gt; Sounds -&gt; SoundCue)</li>
+<li>Open the SoundCue blueprint asset in the editor (opens new window)<ol>
+<li>Import all tracks to the blueprint, and check the <strong>"Looping"</strong> checkbox</li>
+</ol>
+</li>
+<li>
+<p>Attach a <strong>Continuous Modulator</strong> node to each output from the Looping Wave Player's</p>
+<ol>
+<li>The parameters for these Continuous Modulators define the range of input/output for these tracks (value min/max)</li>
+<li>
+<p><strong>NOTE</strong> all the params have the same name <code>"RPM"</code> it is very important this is consistent as it will be used in the <code>C++</code> code
+  <img alt="SoundCue" src="../../Figures/Sounds/sound_cue.jpg"></p>
+<ul>
+<li>Image credits: <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12/">ContinueBreak</a></li>
+</ul>
+</li>
+<li>
+<p>These are the recommended parameter values from the guide.
+     | Parameter  | Idle     | Drive1   | Drive2   | Drive3   |
+     | ---------- | -------- | -------- | -------- | -------- |
+     | Name       | RPM      | RPM      | RPM      | RPM      |
+     | Default    | 1        | 1        | 1        | 1        |
+     | Min Input  | 0        | 20       | 500      | 2200     |
+     | Max Input  | 200      | 600      | 2800     | 5700     |
+     | Min Output | 0.65     | 0.8      | 1.25     | 1.9      |
+     | Max Output | 1.1      | 1.0      | 1.25     | 1.9      |
+     | Param Mode | Absolute | Absolute | Absolute | Absolute |</p>
+</li>
+<li>Add a <strong>Crossfade by Param</strong> with 4 parameters to handle the input/output transitions</li>
+<li>The parameters for these Continuous Modulators define how transitions are dealt with (fade in/out for each track)<ul>
+<li>These are the recommended parameter values from the guide
+    | Parameter                | Idle | Drive1 | Drive2 | Drive3 |
+    | ------------------------ | ---- | ------ | ------ | ------ |
+    | Fade In RPM Value Start  | 0    | 150    | 550    | 2290   |
+    | Fade In RPM Value End    | 0    | 350    | 750    | 2340   |
+    | Fade Out RPM Value Start | 200  | 600    | 2300   | 5800   |
+    | Fade Out RPM Value End   | 400  | 800    | 2350   | 5800   |
+    | Volume                   | 1.0  | 0.6    | 0.6    | 0.6    |</li>
+</ul>
+</li>
+<li>Finally, you'll likely want some sort of attenuation device to fade out the noise of far away objects</li>
+<li>Create a <strong>Sound Attenuation</strong> asset (right-click in content browser -&gt; Sounds -&gt; SoundAttenuation)</li>
+<li>Change the <strong>Inner Radius</strong> to 1500</li>
+<li>Change the <strong>Falloff Distance</strong> 3000</li>
+<li>Back in the <strong>Sound Cue</strong> asset from step 2, scroll down in the Details pane and use the newly created <strong>Sound Attenuation</strong> asset as its Attenuation Settings:</li>
+</ol>
+<p><img alt="SoundAttenuation" src="../../Figures/Sounds/sound_attenuation.jpg">
+     - Image credits: <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12/">ContinueBreak</a></p>
+</li>
+</ol>
+<h2 id="other-vehicle-noises">Other vehicle noises</h2>
+<p>Generally, adding sounds can get complicated like the above, or they can be very simple for something quick.
+- For example, adding sound for <strong>gear shifting</strong> is much simpler:
+  - We only need to import a clean (allowed) <code>.wav</code> file to create a <strong>SoundWave</strong> instance
+  - Then we can directly play that SoundWave asset from within the Ego-Vehicle
+- Similarly, adding sounds for <strong>turn-signals</strong> is essentially the same:
+  - Just need to import the sounds, find them in code, and play them on our desired events</p>
+<p>To see how we implemented our audio components in DReyeVR (for both the ego-vehicle as well as the baseline CarlaWheeledVehicle) check out <a href="../../DReyeVR/EgoVehicle.h"><code>EgoVehicle.h</code></a> and <a href="../../Carla/Vehicle/CarlaWheeledVehicle.h"><code>CarlaWheeledVehicle.h</code></a></p>
+<h2 id="ambient-noise-in-the-world">Ambient noise in the World</h2>
+<p>It's also doable (and fairly easy) to have ambient noise in the world that attenuates based on the distance to the source. </p>
+<p>For reference, our provided Town03 has sound cues like this:
+<img alt="WorldSound" src="../../Figures/Sounds/sound_selected.jpg"></p>
+<p>Notice that once you drag &amp; drop the sounds into the world, make sure to enable the <strong>Override Attenuation</strong> checkbox so you can edit the attenuation function, shape, and radius. 
+- The Inner Radius denotes the region where the volume is maximized
+- The FallOff Distance denotes the region where the attenuation function gets executed and fades in/out</p>
+<p>Our general strategy for simple ambient noise in the world follows these basic rules:
+1. Wind is universal, so always have a big box covering the entire map that is the <code>Starter_Wind05</code>, usually we set its default volume to 70%
+2. Birds are a indicator of green/trees/suburbs, so usually wherever there is green, we add a region of <code>Starter_Birds01</code>
+3. Smoke is a good indicator for industry/city/buildings, so usually where there are lots of buildings/downtown, we'll use <code>Starter_Smoke01</code>
+4. Steam works well for underground/dirty situations, so tunnels/railroads work well with <code>Starter_Steam01</code>
+5. Water is very useful whenever there is water in the scene (<code>Water</code>), but it is much nicer to keep 3D sound enabled
+   1. ie. don't uncheck <code>Enable Spatialization</code> (so the birds are audible entirely within this region)</p>
+<p>For custom tuning the attenuation parameters, see the <code>Details</code> pane after spawning an AmbientSound instance. It is also recommended to see this <a href="https://docs.unrealengine.com/en-US/WorkingWithMedia/Audio/DistanceModelAttenuation/index.html">Unreal Engine documentation on Audio Attenuation</a>
+| Example attenuation parameter settings  | Bird sounds selected  |
+| --- | --- |
+| <img alt="BirdAttenuation" src="../../Figures/Sounds/bird_attenuation.jpg"> | <img alt="BirdAttenuation" src="../../Figures/Sounds/bird_selected.jpg"> In the World Outliner simply searching for "Sound" returns all AmbientSound instances |</p>
+<p>For reference, our birds ambient noise for Town03 looks like the following:
+<img alt="BirdAttenuation" src="../../Figures/Sounds/bird_world.jpg">
+It is difficult to see the orange lines denoting our attenuation spheres, but all three are selected and displayed (generally over all grassy patches). </p>
+<p>We also added other custom sounds such as slight water splashing (works well with the fountain in the middle).</p>
+<p>Additionally, some maps are surrounded by water, this poses a challenge because often the coasts are very curvy and keeping a 3D sound spatialization only works if the sound is general enough to be emitting from the general body of water. This works great for the fountain where the water is symmetric, but require more granularly placed AmbientSounds in the world as follows (Town04):</p>
+<p><img alt="WaterWorld" src="../../Figures/Sounds/water_world.jpg"></p>
+<p>It is more tedious to place these smaller &amp; more granular sound components in the world, but they make for a much better experience and are relatively quick to edit (just copy &amp; paste &amp; move around).</p>
+<p><strong>NOTE</strong> there is probably a better way (such as <a href="https://blog.audiokinetic.com/volumetric_audio_emitter_for_custom_shapes_in_ue4/">audio splines</a>) to do this so we don't need to place a bunch of small sound sources. </p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<ul>
+<li>We used the Arthur Ontuzhan's <a href="https://continuebreak.com/articles/generating-setting-basic-engine-sounds-ue4-part-12">ContinueBreak guide</a> for developing our engine revving sound. </li>
+<li>These are the sources from which we obtained our audio files. Some files have been modified to better suit DReyeVR's needs. </li>
+<li>Light01, Light02, Smoke01, Starter_Birds01, Starter_Wind05, Starter_Wind06, Steam01<ul>
+<li>These all come from the <a href="https://docs.unrealengine.com/4.27/en-US/Basics/Projects/Browser/Packs/">UE4 starter content pack</a></li>
+</ul>
+</li>
+<li>Water (<a href="https://www.youtube.com/watch?v=QCvnqJz-qIo">source</a>)</li>
+<li>Crash (<a href="https://www.youtube.com/watch?v=flMN4ME3isU">source</a>)</li>
+<li>Turn signals (<a href="https://www.youtube.com/watch?v=EYIw9-pnScQ">source</a>)</li>
+<li>Gear shift (<a href="https://www.youtube.com/watch?v=g_Gfkgfbz20">source</a>)</li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/template" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../../js/umlconvert.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

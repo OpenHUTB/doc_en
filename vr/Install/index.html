@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Installing DReyeVR to a working Carla 0.9.13 build - OpenHUTB 文档模板</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Installing DReyeVR to a working Carla 0.9.13 build";
+        var mkdocs_page_input_path = "vr/Install.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> OpenHUTB 文档模板
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">首页</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../introduction/">涉水效果</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">OpenHUTB 文档模板</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Installing DReyeVR to a working Carla 0.9.13 build</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/template/edit/master/docs/vr/Install.md" class="icon icon-github"> 在 GitHub 上编辑</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="installing-dreyevr-to-a-working-carla-0913-build">Installing <code>DReyeVR</code> to a working Carla 0.9.13 build</h1>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Make sure your machine satisfies the prerequisites required by Carla: <a href="https://carla.readthedocs.io/en/0.9.13/build_windows">Windows</a>, <a href="https://carla.readthedocs.io/en/0.9.13/build_linux">Linux</a>, <a href="https://github.com/GustavoSilvera/carla/blob/m1/Docs/build_mac.md">Mac*</a></li>
+<li><strong>IMPORTANT</strong>: If on <strong>Windows</strong> you will <strong>need</strong> <a href="https://gnuwin32.sourceforge.net/packages/make.htm"><code>Make-3.81</code></a> as per the <a href="https://carla.readthedocs.io/en/latest/build_windows/#system-requirements">Carla documentation</a></li>
+<li>If you have previously installed Carla in your PYTHONPATH, you'll need to remove any prior PythonAPI installations</li>
+<li>For instance, if you <a href="https://pypi.org/project/carla/">installed carla via pip</a>, you'll <strong>need to uninstall</strong> it to proceed.
+    <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>uninstall<span class="w"> </span>carla
+</code></pre></div></li>
+</ul>
+<h2 id="getting-started">Getting started</h2>
+<ul>
+<li>You should first make sure DReyeVR is downloaded:
+  <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/HARPLab/DReyeVR<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span>
+</code></pre></div></li>
+<li>You'll first need to install <a href="https://github.com/CarlaUnreal/UnrealEngine">Unreal Engine 4.26 (CARLA fork)</a> from source
+  <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/CarlaUnreal/UnrealEngine
+<span class="c1"># set this location to your $UE4_ROOT environment variable</span>
+</code></pre></div></li>
+</ul>
+<p><strong>IMPORTANT</strong> on DReyeVR for Carla 0.9.13 you'll need to revert the UE4 repository to a supported version (for DReyeVR). This is to optimize the DX11 rendering performance which in our testing has been the optimal render backend for VR. 
+  </p><div class="highlight"><pre><span></span><code><span class="c1"># in $UE4_ROOT</span>
+git<span class="w"> </span>checkout<span class="w"> </span>d40ec35474e8793b4eea60dba6c4f051186e458e
+<span class="c1"># or git reset --hard d40ec35474e8793b4eea60dba6c4f051186e458e</span>
+</code></pre></div>
+<ul>
+<li><strong>IMPORTANT:</strong> if the <code>git clone</code> link does not work for you, you probably need to <a href="https://www.unrealengine.com/en-US/ue4-on-github">join the Epic Games Organization</a> to get access to UnrealEngine and all of its forks. </li>
+<li>
+<p>UE4 build instructions for your system can be found here: <a href="https://carla.readthedocs.io/en/0.9.13/build_windows/#unreal-engine">Windows</a>, <a href="https://carla.readthedocs.io/en/0.9.13/build_linux/#unreal-engine">Linux</a>, <a href="https://github.com/GustavoSilvera/carla/blob/m1/Docs/build_mac.md#unreal-engine-fork">Mac*</a>
+  <!-- - NOTE: We only keep our own HARPLab fork of Carla's fork to preserve version compatibility and enable minor features that Carla doesn't need (ex. foveated rendering). --></p>
+</li>
+<li>
+<p>In order to successfully run Setup.sh, you will need to download and replace the Commit.gitdeps.xml file within /Engine/Build. See updated XML file at <a href="https://github.com/HARPLab/UnrealEngine/blob/DReyeVR-0.9.13/Engine/Build/Commit.gitdeps.xml">Commit.gitdeps.xml</a></p>
+</li>
+<li>
+<p>You'll then need to clone and build a <a href="https://carla.readthedocs.io/en/0.9.13/#building-carla">vanilla Carla 0.9.13</a>
+  </p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/carla-simulator/carla<span class="w"> </span>-b<span class="w"> </span><span class="m">0</span>.9.13<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+</li>
+<li>Use <a href="https://carla.readthedocs.io/en/0.9.13/build_linux/">Building on Linux</a> for all versions up to Ubuntu 18.04 or <a href="https://carla.readthedocs.io/en/0.9.13/build_windows/">Building on Windows</a> to follow their instructions on building CARLA 0.9.13. Use <a href="../Install_Ubuntu/">our Ubuntu 20.04 CARLA installation guide</a> for Ubuntu 20.04.</li>
+<li>(Optional) Similarly, you can install a vanilla <a href="https://github.com/carla-simulator/scenario_runner/tree/v0.9.13">Carla Scenario Runner v0.9.13 </a> project to integrate DReyeVR+Carla with Scenario Runner. 
+  <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/carla-simulator/scenario-runner<span class="w"> </span>-b<span class="w"> </span>v0.9.13<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span>
+</code></pre></div></li>
+</ul>
+<p>(*=The Mac operating system is no longer officially supported by Carla but our development team has made it possible to build both UE4, Carla, and DReyeVR on new Mac machines with Apple Silicon (arm64) hardware. )</p>
+<p><br></p>
+<h1 id="dreyevr-installation-command-summary">DReyeVR installation command summary</h1>
+<details>
+
+**NOTE** You'll need a terminal on Linux/Mac. On Windows you'll be fine with the same x64 Native Tools CMD prompt that you used to build Carla.  
+<summary> Show command lines to install and build DReyeVR </summary>
+
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>CarlaDReyeVR<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>CarlaDReyeVR<span class="w"> </span><span class="c1"># doing everything in this "CarlaDReyeVR" directory</span>
+
+<span class="c1">#####################################################</span>
+<span class="c1">########### install OUR UnrealEngine fork ###########</span>
+<span class="c1">#####################################################</span>
+<span class="c1"># Rather than https://github.com/CarlaUnreal/UnrealEngine UE4, you SHOULD clone https://github.com/HARPLab/UnrealEngine</span>
+<span class="c1"># but otherwise all instructions remain the same. </span>
+
+<span class="c1"># Linux: https://carla.readthedocs.io/en/0.9.13/build_linux/#unreal-engine</span>
+<span class="c1"># Windows: https://carla.readthedocs.io/en/0.9.13/build_windows/#unreal-engine</span>
+
+<span class="c1">#####################################################</span>
+<span class="c1">################### install Carla ###################</span>
+<span class="c1">#####################################################</span>
+<span class="c1"># Linux: https://carla.readthedocs.io/en/0.9.13/build_linux/</span>
+<span class="c1"># Windows: https://carla.readthedocs.io/en/0.9.13/build_windows/</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/carla-simulator/carla<span class="w"> </span>-b<span class="w"> </span><span class="m">0</span>.9.13<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span>
+<span class="nb">cd</span><span class="w"> </span>carla
+./Update.sh<span class="w"> </span><span class="c1"># linux/mac</span>
+Update.bat<span class="w"> </span><span class="c1"># Windows</span>
+make<span class="w"> </span>PythonAPI<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>launch<span class="w"> </span><span class="c1"># to build vanilla Carla</span>
+
+<span class="c1">#####################################################</span>
+<span class="c1">############## install DReyeVR plugins ##############</span>
+<span class="c1">#####################################################</span>
+<span class="c1"># (optional) install SRanipal (eye tracking)</span>
+mv<span class="w"> </span>/PATH/TO/SRANIPALPLUGIN/SDK/03_Unreal/Plugins/SRanipal<span class="w"> </span>Unreal/CarlaUE4/Plugins/<span class="w"> </span>
+
+<span class="c1"># (optional) install LogitechWheelPlugin (steering wheel)</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/HARPLab/LogitechWheelPlugin
+mv<span class="w"> </span>LogitechWheelPlugin/LogitechWheelPlugin<span class="w"> </span>Unreal/CarlaUE4/Plugins/<span class="w"> </span><span class="c1"># install to carla</span>
+
+<span class="nb">cd</span><span class="w"> </span>..<span class="w"> </span><span class="c1"># back to main directory</span>
+
+<span class="c1">#####################################################</span>
+<span class="c1">############## install scenario_runner ##############</span>
+<span class="c1">#####################################################</span>
+<span class="c1"># (optional) while you don't NEED scenario runner, it is certainly useful from a research pov</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/carla-simulator/scenario_runner<span class="w"> </span>-b<span class="w"> </span>v0.9.13
+
+<span class="c1">#####################################################</span>
+<span class="c1">################## install DReyeVR ##################</span>
+<span class="c1">#####################################################</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/HARPLab/DReyeVR
+<span class="nb">cd</span><span class="w"> </span>DReyeVR
+<span class="c1"># the CARLA= and SR= variables are optional</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>../scenario_runner
+<span class="c1"># or</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>../scenario_runner
+
+<span class="c1"># run filesystem checks after installing</span>
+make<span class="w"> </span>check<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla
+<span class="nb">cd</span><span class="w"> </span>..
+
+<span class="c1">#####################################################</span>
+<span class="c1">################## build everything #################</span>
+<span class="c1">#####################################################</span>
+<span class="nb">cd</span><span class="w"> </span>carla
+make<span class="w"> </span>PythonAPI<span class="w">  </span><span class="c1"># build the PythonAPI (and LibCarla) again</span>
+make<span class="w"> </span>launch<span class="w">     </span><span class="c1"># launch in editor</span>
+make<span class="w"> </span>package<span class="w">    </span><span class="c1"># create an optimized package</span>
+make<span class="w"> </span>check<span class="w">      </span><span class="c1"># run Carla unit tests</span>
+</code></pre></div>
+</details>
+
+<p><br></p>
+<h2 id="simple-install">Simple install</h2>
+<p>Technically, the above prerequisites are all you really need to install DReyeVR and get a barebones VR ego-vehicle with <strong>no eyetracking</strong> and <strong>no racing wheel integration</strong>. If this suits your needs, simply skip down to the <a href="./#installing-dreyevr-core">Install DReyeVR Core</a> section of this doc and set the following variables in <code>Unreal/CarlaUE4/Source/CarlaUE4/CarlaUE4.Build.cs</code> to <code>false</code>:
+</p><div class="highlight"><pre><span></span><code><span class="c1">/////////////////////////////////////////////////////////////</span>
+<span class="c1">// Edit these variables to enable/disable features of DReyeVR</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">UseSRanipalPlugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">UseLogitechPlugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="p">...</span>
+<span class="c1">/////////////////////////////////////////////////////////////</span>
+</code></pre></div>
+- NOTE: you only need to install the SRanipal plugin if <code>UseSRanipalPlugin</code> is enabled, and similarly you only need to install the Logitech plugin if <code>UseLogitechPlugin</code> is enabled. 
+<h1 id="installing-dreyevr-plugins">Installing DReyeVR Plugins</h1>
+<p>Before installing <code>DReyeVR</code>, we'll also need to install the dependencies:
+- <strong>SteamVR</strong>: Required for VR
+- <strong>SRanipal</strong><em>: Required for eye tracking (with HTC Vive Pro Eye), optional otherwise
+- </em><em>LogitechWheelPlugin</em>**: Required for Logitech Steering Wheel, optional otherwise</p>
+<p>(* = optional, depends on the features you are looking for)</p>
+<h2 id="steamvr">SteamVR</h2>
+<h3 id="download-steam-and-steamvr"><strong>Download Steam and SteamVR</strong></h3>
+<ul>
+<li>You'll need to use <a href="https://store.steampowered.com/app/250820/SteamVR/">SteamVR</a> for the VR rendering environment, so you should first download the <a href="https://store.steampowered.com/about/">Steam client application</a>. <ul>
+<li>From within the steam client, you can browse in store-&gt;search "<a href="https://store.steampowered.com/app/250820/SteamVR/">SteamVR</a>" and download the free-to-install system utility. 
+  <!-- - In the Editor for Carla go to `Settings->Plugins->Virtual Reality->SteamVR` and enable the plugin --></li>
+</ul>
+</li>
+</ul>
+<!-- - Note that on Linux this you may need to install it through the [Valve GitHub repo](https://github.com/ValveSoftware/SteamVR-for-Linux) -->
+<!-- - <img src = "Figures/Install/steamvr-enabled.jpg" alt="UE4DropDown" width=50%> -->
+<ul>
+<li>You should be able to launch SteamVR from the client and in the small pop-up window reach both settings and "show VR view"<ul>
+<li>Make sure to calibrate the VR system to your setup and preferences!</li>
+</ul>
+</li>
+<li>Additionally we recommend disabling the "Motion Smoothing" effect within SteamVR Settings to avoid nasty distortion artifacts during rendering. <ul>
+<li><img src="Figures/Install/steamvr-settings.jpg" alt="SteamVR-settings" width="50%"></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="htc-eye-tracker-plugin">HTC Eye Tracker Plugin</h2>
+<h3 id="download-sranipal"><strong>Download <code>SRanipal</code></strong></h3>
+<ol>
+<li><em>What is SRanipal?</em><ul>
+<li>We are using <a href="https://developer.vive.com/resources/vive-sense/sdk/vive-eye-tracking-sdk-sranipal/">HTC's SRanipal plugin</a> as the means to communicate between Unreal Engine 4 and the Vive's Eye Tracker. </li>
+<li>To learn more about SRanipal and for <strong>first-time-setup</strong>, see this <a href="https://forum.vive.com/topic/7434-getting-started-with-vrs-foveated-rendering-using-htc-vive-pro-eye-unreal-engine/">guide on foveated rendering using SRanipal</a> by HTC developer MariosBikos_HTC</li>
+</ul>
+</li>
+<li>You'll need a (free-to-create) <a href="https://hub.vive.com/sso/login">Vive developer account</a> to download the following:<ul>
+<li>a) <a href="https://hub.vive.com/en-US/download/VIVE_SRanipalInstaller_1.3.2.0.msi"><code>VIVE_SRanipalInstaller_1.3.2.0.msi</code></a> -- executable to install Tobii firmware</li>
+<li>b) <a href="https://hub.vive.com/en-US/download/SDK-v1.3.3.0.zip"><code>SDK_v1.3.3.0.zip</code></a> -- includes the Unreal plugin<ul>
+<li><strong>IMPORTANT</strong>: The SRanipal versions above 1.3.6.0 are NOT supported and cause wild crashes!</li>
+</ul>
+</li>
+<li><strong>If the download links above don't work for you, make sure you have a Vive Developer account! (Or <a href="mailto:gustavo@silvera.cloud">contact</a> us directly to help you)</strong></li>
+</ul>
+</li>
+<li>Install the Tobii firmware by double-clicking the <code>.msi</code> installer<ul>
+<li>Once installed, you should see the <code>SR_runtime.exe</code> program available from the Start Menu. Launch it as administrator and you should see the robot head icon in the Windows system tray as follows:</li>
+<li><img alt="SR_runtime" src="https://mariosbikos.com/wp-content/uploads/2020/02/image-30.png"><ul>
+<li>Image Credit: <a href="https://forum.htc.com/topic/7434-getting-started-with-vrs-foveated-rendering-using-htc-vive-pro-eye-unreal-engine">MariosBikos</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="installing-sranipal-ue4-plugin"><strong>Installing SRanipal UE4 Plugin</strong></h3>
+<ul>
+<li>After downloading the <code>.zip</code> file, unzipping it should present a directory similar to this<ul>
+<li>```
+  SDK</li>
+<li>01_C/</li>
+<li>02_Unity/</li>
+<li>03_Unreal/</li>
+<li>Eye_SRanipal_SDK_Guide.pdf</li>
+<li>Lip_SRanipal_SDK_Guide.pdf
+  ```</li>
+<li>Then, unzip the SRanipal unreal plugin and copy over the <code>03_Unreal/Plugins/SRanipal/</code> directory to the Carla installation</li>
+<li><code>bash
+  # in SDK/
+  cd 03_Unreal
+  unzip Vive-SRanipal-Unreal-Plugin.zip # creates the PLugins/SRanipal folder
+  # assumes CARLA_ROOT is defined, else just use your Carla path
+  cp -r Plugins/SRanipal $CARLA_ROOT/Unreal/CarlaUE4/Plugins/</code></li>
+</ul>
+</li>
+<li>It is recommended to re-calibrate the SRanipal eye tracker plugin for every new participant in an experiment. You can do this by entering SteamVR home, and clicking the small icon in the bottom menu bar to calibrate eye tracker to the headset wearer. <ul>
+<li><img alt="Calibration" src="../Figures/Install/steamvr-home.jpg"></li>
+<li>You can find more information by checking out this <a href="https://forum.vive.com/topic/7434-getting-started-with-vrs-foveated-rendering-using-htc-vive-pro-eye-unreal-engine/">guide on foveated rendering using SRanipal</a> by HTC developer MariosBikos_HTC</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="logitech-wheel-plugin">Logitech Wheel Plugin</h2>
+<h3 id="installing-logitech-wheel-plugin"><strong>Installing Logitech Wheel Plugin</strong></h3>
+<ul>
+<li>This is only for those who have a Logitech steering wheel/pedals driving setup. This hardware is not required to experience the VR experience (you can simply use keyboard/mouse) but greatly adds to the immersion and allows for granular analog controls. <ul>
+<li>For reference, we used this <a href="https://www.logitechg.com/en-us/products/driving/driving-force-racing-wheel.html">Logitech G923 Racing Wheel &amp; Pedals</a>.</li>
+</ul>
+</li>
+<li>We'll be using this <a href="https://github.com/HARPLab/LogitechWheelPlugin">LogitechWheelPlugin</a> to interact with UE4 and map hardware inputs to actions.<ul>
+<li>Clone the repo and move the requisite folder to the Carla plugins folder</li>
+<li><code>bash
+  git clone https://github.com/HARPLab/LogitechWheelPlugin
+  mv LogitechWheelPlugin/LogitechWheelPlugin $CARLA_ROOT/Unreal/CarlaUE4/Plugins</code></li>
+<li>You should then see a Logitech Plugin enabled when you boot up the editor again:</li>
+<li><img alt="LogitechPlugin" src="../Figures/Install/LogitechPlugin.jpg"></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="sanity-check">Sanity Check</h2>
+<ul>
+<li>After installing these plugins, you should see a <code>Unreal/CarlaUE4/Plugins</code> that looks like this:</li>
+<li><code>Plugins
+    ├── Carla                              # unchanged
+    │   └── ...
+    ├── CarlaExporter                      # unchanged
+    │   └── ...
+    ├── LogitechWheelPlugin                # if installed
+    │   ├── Binaries
+    │   ├── Doc
+    │   ├── Logitech
+    │   ├── LogitechWheelPlugin.uplugin
+    │   ├── Resources
+    │   └── Source
+    └── SRanipal                           # if installed
+        ├── Binaries
+        ├── Config
+        ├── Content
+        ├── Resources
+        ├── Source
+        └── SRanipal.uplugin</code></li>
+<li>If you still have questions or issues, feel free to post an issue on our <a href="https://github.com/HARPLab/DReyeVR/issues">Issues</a> page and we'll try our best to help you out. </li>
+</ul>
+<p><br>
+<br></p>
+<h1 id="installing-dreyevr-core">Installing <code>DReyeVR</code> Core</h1>
+<!-- (Once you are done with this step, you should have a carla repo that looks just like this [Carla fork](https://github.com/HARPLab/carla/tree/DReyeVR-0.9.13) we created with the installation (and other minor things) pre-applied.) -->
+
+<ul>
+<li><strong>IMPORTANT</strong> The installation requires that <code>make</code>, <code>python</code> and <code>git</code> are available on your shell.</li>
+<li>You only need to install to a <code>CARLA</code> directory, ScenarioRunner is optional. </li>
+<li>If you don't provide the <code>make</code> variables <code>CARLA=...</code> or <code>SR=...</code> the installation wizard will automatically detect your install destination by looking at the environment variables <code>CARLA_ROOT</code> and <code>SCENARIO_RUNNER_ROOT</code> required by Carla. </li>
+</ul>
+<p></p><div class="highlight"><pre><span></span><code><span class="c1"># the CARLA= and SR= variables are optional</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>../scenario_runner
+<span class="c1"># or</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>../scenario_runner
+
+<span class="c1"># run filesystem checks after installing</span>
+make<span class="w"> </span>check<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>../carla
+</code></pre></div>
+<strong>NOTE:</strong> to learn more about how the DReyeVR <code>make</code> system works, see <a href="../Scripts/README.md"><code>Scripts/README.md</code></a>
+<h1 id="building-dreyevr-pythonapi">Building <code>DReyeVR</code> PythonAPI</h1>
+<h2 id="using-conda-for-the-pythonapi">Using <a href="https://www.anaconda.com/products/distribution"><code>conda</code></a> for the PythonAPI</h2>
+<ul>
+<li>While not required for DReyeVR, we highly recommend compartmentalizing Python installations via isolated environments such as <a href="https://www.anaconda.com/products/distribution"><code>anaconda</code></a><ul>
+<li>First download and install Anaconda to your machine from <a href="https://www.anaconda.com/products/distribution">here</a>.
+  <div class="highlight"><pre><span></span><code><span class="c1"># in /PATH/TO/CARLA/</span>
+conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>carla13<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.7.2
+conda<span class="w"> </span>activate<span class="w"> </span>carla13<span class="w"> </span><span class="c1"># will need to run this ONCE before opening a new terminal!</span>
+conda<span class="w"> </span>install<span class="w"> </span>numpy
+</code></pre></div></li>
+</ul>
+</li>
+<li>
+<p><strong>READ THIS FIRST (Linux)</strong>: You might run into a problem when compiling Boost 1.72.0 (required by <code>LibCarla</code>).
+    <details></details></p>
+<p><summary> Show instructions to get Anaconda working on Linux </summary></p>
+<ul>
+<li>```bash
+  # find anaconda install:
+  which python3
+  ... PATH/TO/ANACONDA/envs/carla/bin/python3 # example output</li>
+</ul>
+<p># go to carla/install dir from here
+  cd PATH/TO/ANACONDA/envs/carla/include</p>
+<p># create a symlink between python3.7 -&gt; python3.7m
+  ln -s python3.7m python3.7
+  <code>``
+  Install</code>boost_1_72_0.tar.gz<code>manually from https://github.com/jerry73204/carla/releases/tag/fix-boost and place file in</code>Build/boost_1_72_0.tar.gz<code>Open</code>Util/BuildTools/Setup.sh<code>(or</code>Util/BuildTools/Setup.bat<code>on Windows)
+  Find the section named</code>Get boost<code>includes and comment out the</code>wget<code>lines.
+  Now when you</code>make LibCarla<code>again, the</code>boost` errors should be resolved.
+  - For more information see the bottom of this <a href="https://stackoverflow.com/questions/42839382/failing-to-install-boost-in-python-pyconfig-h-not-found">SO post</a>
+</p>
+</li>
+<li>
+<p><strong>READ THIS FIRST (Windows)</strong>: Windows anaconda is a bit more of a pain to deal with.
+    <details></details></p>
+<p><summary> Show instructions to get Anaconda working on Windows </summary></p>
+<ol>
+<li>Enable your environment
+      <div class="highlight"><pre><span></span><code>conda activate carla13
+</code></pre></div></li>
+<li>Add carla to "path" to locate the PythonAPI and ScenarioRunner. But since Anaconda <a href="https://stackoverflow.com/questions/37006114/anaconda-permanently-include-external-packages-like-in-pythonpath">does not use the traditional <code>PYTHONPATH</code></a> you'll need to:<ul>
+<li>3.1. Create a file <code>carla.pth</code> in <code>\PATH\TO\ANACONDA\envs\carla\Lib\site-packages\</code></li>
+<li>3.2. Insert the following content into <code>carla.pth</code>:
+    <div class="highlight"><pre><span></span><code>  C:\PATH\TO\CARLA\PythonAPI\carla\dist
+  C:\PATH\TO\CARLA\PythonAPI\carla\agents
+  C:\PATH\TO\CARLA\PythonAPI\carla
+  C:\PATH\TO\CARLA\PythonAPI
+  C:\PATH\TO\CARLA\PythonAPI\examples
+  C:\PATH\TO\SCENARIO_RUNNER\
+</code></pre></div></li>
+</ul>
+</li>
+<li>Install the specific carla wheel (<code>whl</code>) to Anaconda
+      <div class="highlight"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>carla13
+pip<span class="w"> </span>install<span class="w"> </span>--no-deps<span class="w"> </span>--force-reinstall<span class="w"> </span>PATH<span class="se">\T</span>O<span class="se">\C</span>ARLA<span class="se">\P</span>ythonAPI<span class="se">\c</span>arla<span class="se">\d</span>ist<span class="se">\c</span>arla-0.9.13-cp37-cp37m-win_amd64.whl
+
+<span class="c1"># if applicable (and you installed Scenario runner)</span>
+<span class="nb">cd</span><span class="w"> </span>%SCENARIO_RUNNER_ROOT%
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="c1"># install all SR dependencies</span>
+</code></pre></div></li>
+<li>Finally, you might run into problems with <code>shapely</code> (scenario-runner dependency) and Conda. Luckily the solution is simple:<ul>
+<li>Copy the files:<ul>
+<li><code>PATH\TO\ANACONDA\envs\carla13\Lib\site-packages\shapely\DLLs\geos.dll</code></li>
+<li><code>PATH\TO\ANACONDA\envs\carla13\Lib\site-packages\shapely\DLLs\geos_c.dll</code></li>
+</ul>
+</li>
+<li>To destination:<ul>
+<li><code>PATH\TO\ANACONDA\envs\carla13\Library\bin\</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Now finally, you should be able to verify all PythonAPI actions work as expected via:
+      <div class="highlight"><pre><span></span><code>conda activate carla13
+python
+<span class="p">&gt;&gt;</span>&gt; Python 3.7.2 (default, Feb 21 2019, 17:35:59) [MSC v.1915 64 bit (AMD64)] :: Anaconda, Inc. on win32
+<span class="p">&gt;&gt;</span>&gt; <span class="k">Type</span> <span class="s2">"help"</span>, <span class="s2">"copyright"</span>, <span class="s2">"credits"</span> or <span class="s2">"license"</span> for more information.
+<span class="p">&gt;&gt;</span>&gt; import carla
+<span class="p">&gt;&gt;</span>&gt; from DReyeVR_utils import find_ego_vehicle
+<span class="p">&gt;&gt;</span>&gt; from scenario_runner import ScenarioRunner
+</code></pre></div>
+      With all these imports passing (no error/warning messages), you're good to go!</li>
+</ol>
+</li>
+</ul>
+
+<p>Now you can finally build the PythonAPI to this isolated conda environment. 
+  </p><div class="highlight"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>carla13
+<span class="o">(</span>carla13<span class="o">)</span><span class="w"> </span>make<span class="w"> </span>PythonAPI<span class="w"> </span><span class="c1"># builds LibCarla and PythonAPI to your (conda) python environment</span>
+</code></pre></div>
+  - NOTE: You'll need to run <code>conda activate carla13</code> every time you open a new terminal if you want to build DReyeVR since the shell needs to know which python environment to use. Luckily this minor inconvenience saves us from the significant headaches that arise when dealing with multiple <code>python</code> projects, Carla installations, and versions, etc. 
+<h2 id="sanity-check_1">Sanity Check:</h2>
+<p>It is nice to verify that the Carla PythonAPI is correctly visible in conda, to do this you should see all the following attributes in the <code>carla</code> module once calling <code>dir</code> on it.</p>
+<details>
+<summary>Show instructions to verify Carla PythonAPI is installed </summary>
+
+<div class="highlight"><pre><span></span><code><span class="c1"># in your terminal (linux) or cmd (Windows)</span>
+conda<span class="w"> </span>activate<span class="w"> </span>carla13<span class="w">   </span><span class="c1"># (if using conda)</span>
+<span class="o">(</span>carla13<span class="o">)</span><span class="w"> </span>python<span class="w">         </span><span class="c1"># should default to python3!!</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1">#in Python</span>
+<span class="o">...</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span> <span class="nn">carla</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">dir</span><span class="p">(</span><span class="n">carla</span><span class="p">)</span>
+<span class="c1"># the following output means carla is not correctly installed :(</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="s1">'__doc__'</span><span class="p">,</span> <span class="s1">'__file__'</span><span class="p">,</span> <span class="s1">'__loader__'</span><span class="p">,</span> <span class="s1">'__name__'</span><span class="p">,</span> <span class="s1">'__package__'</span><span class="p">,</span> <span class="s1">'__path__'</span><span class="p">,</span> <span class="s1">'__spec__'</span><span class="p">]</span>
+
+<span class="c1"># OR the following output means carla is installed :)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="s1">'Actor'</span><span class="p">,</span> <span class="s1">'ActorAttribute'</span><span class="p">,</span> <span class="s1">'ActorAttributeType'</span><span class="p">,</span> <span class="s1">'ActorBlueprint'</span><span class="p">,</span> <span class="s1">'ActorList'</span><span class="p">,</span> <span class="s1">'ActorSnapshot'</span><span class="p">,</span> <span class="s1">'ActorState'</span><span class="p">,</span> <span class="s1">'AttachmentType'</span><span class="p">,</span> <span class="s1">'BlueprintLibrary'</span><span class="p">,</span> <span class="s1">'BoundingBox'</span><span class="p">,</span> <span class="s1">'CityObjectLabel'</span><span class="p">,</span> <span class="s1">'Client'</span><span class="p">,</span> <span class="s1">'ClientSideSensor'</span><span class="p">,</span> <span class="s1">'CollisionEvent'</span><span class="p">,</span> <span class="s1">'Color'</span><span class="p">,</span> <span class="s1">'ColorConverter'</span><span class="p">,</span> <span class="s1">'DReyeVREvent'</span><span class="p">,</span> <span class="s1">'DVSEvent'</span><span class="p">,</span> <span class="s1">'DVSEventArray'</span><span class="p">,</span> <span class="s1">'DebugHelper'</span><span class="p">,</span> <span class="s1">'EnvironmentObject'</span><span class="p">,</span> <span class="s1">'FakeImage'</span><span class="p">,</span> <span class="s1">'FloatColor'</span><span class="p">,</span> <span class="s1">'GearPhysicsControl'</span><span class="p">,</span> <span class="s1">'GeoLocation'</span><span class="p">,</span> <span class="s1">'GnssMeasurement'</span><span class="p">,</span> <span class="s1">'IMUMeasurement'</span><span class="p">,</span> <span class="s1">'Image'</span><span class="p">,</span> <span class="s1">'Junction'</span><span class="p">,</span> <span class="s1">'LabelledPoint'</span><span class="p">,</span> <span class="s1">'Landmark'</span><span class="p">,</span> <span class="s1">'LandmarkOrientation'</span><span class="p">,</span> <span class="s1">'LandmarkType'</span><span class="p">,</span> <span class="s1">'LaneChange'</span><span class="p">,</span> <span class="s1">'LaneInvasionEvent'</span><span class="p">,</span> <span class="s1">'LaneInvasionSensor'</span><span class="p">,</span> <span class="s1">'LaneMarking'</span><span class="p">,</span> <span class="s1">'LaneMarkingColor'</span><span class="p">,</span> <span class="s1">'LaneMarkingType'</span><span class="p">,</span> <span class="s1">'LaneType'</span><span class="p">,</span> <span class="s1">'LidarDetection'</span><span class="p">,</span> <span class="s1">'LidarMeasurement'</span><span class="p">,</span> <span class="s1">'Light'</span><span class="p">,</span> <span class="s1">'LightGroup'</span><span class="p">,</span> <span class="s1">'LightManager'</span><span class="p">,</span> <span class="s1">'LightState'</span><span class="p">,</span> <span class="s1">'Location'</span><span class="p">,</span> <span class="s1">'Map'</span><span class="p">,</span> <span class="s1">'MapLayer'</span><span class="p">,</span> <span class="s1">'MaterialParameter'</span><span class="p">,</span> <span class="s1">'ObstacleDetectionEvent'</span><span class="p">,</span> <span class="s1">'OpendriveGenerationParameters'</span><span class="p">,</span> <span class="s1">'OpticalFlowImage'</span><span class="p">,</span> <span class="s1">'OpticalFlowPixel'</span><span class="p">,</span> <span class="s1">'Osm2Odr'</span><span class="p">,</span> <span class="s1">'Osm2OdrSettings'</span><span class="p">,</span> <span class="s1">'RadarDetection'</span><span class="p">,</span> <span class="s1">'RadarMeasurement'</span><span class="p">,</span> <span class="s1">'Rotation'</span><span class="p">,</span> <span class="s1">'SemanticLidarDetection'</span><span class="p">,</span> <span class="s1">'SemanticLidarMeasurement'</span><span class="p">,</span> <span class="s1">'Sensor'</span><span class="p">,</span> <span class="s1">'SensorData'</span><span class="p">,</span> <span class="s1">'ServerSideSensor'</span><span class="p">,</span> <span class="s1">'TextureColor'</span><span class="p">,</span> <span class="s1">'TextureFloatColor'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">,</span> <span class="s1">'TrafficLight'</span><span class="p">,</span> <span class="s1">'TrafficLightState'</span><span class="p">,</span> <span class="s1">'TrafficManager'</span><span class="p">,</span> <span class="s1">'TrafficSign'</span><span class="p">,</span> <span class="s1">'Transform'</span><span class="p">,</span> <span class="s1">'Vector2D'</span><span class="p">,</span> <span class="s1">'Vector3D'</span><span class="p">,</span> <span class="s1">'Vehicle'</span><span class="p">,</span> <span class="s1">'VehicleControl'</span><span class="p">,</span> <span class="s1">'VehicleDoor'</span><span class="p">,</span> <span class="s1">'VehicleLightState'</span><span class="p">,</span> <span class="s1">'VehiclePhysicsControl'</span><span class="p">,</span> <span class="s1">'VehicleWheelLocation'</span><span class="p">,</span> <span class="s1">'Walker'</span><span class="p">,</span> <span class="s1">'WalkerAIController'</span><span class="p">,</span> <span class="s1">'WalkerBoneControlIn'</span><span class="p">,</span> <span class="s1">'WalkerBoneControlOut'</span><span class="p">,</span> <span class="s1">'WalkerControl'</span><span class="p">,</span> <span class="s1">'Waypoint'</span><span class="p">,</span> <span class="s1">'WeatherParameters'</span><span class="p">,</span> <span class="s1">'WheelPhysicsControl'</span><span class="p">,</span> <span class="s1">'World'</span><span class="p">,</span> <span class="s1">'WorldSettings'</span><span class="p">,</span> <span class="s1">'WorldSnapshot'</span><span class="p">,</span> <span class="s1">'__builtins__'</span><span class="p">,</span> <span class="s1">'__cached__'</span><span class="p">,</span> <span class="s1">'__doc__'</span><span class="p">,</span> <span class="s1">'__file__'</span><span class="p">,</span> <span class="s1">'__loader__'</span><span class="p">,</span> <span class="s1">'__name__'</span><span class="p">,</span> <span class="s1">'__package__'</span><span class="p">,</span> <span class="s1">'__path__'</span><span class="p">,</span> <span class="s1">'__spec__'</span><span class="p">,</span> <span class="s1">'bone_transform'</span><span class="p">,</span> <span class="s1">'bone_transform_out'</span><span class="p">,</span> <span class="s1">'command'</span><span class="p">,</span> <span class="s1">'libcarla'</span><span class="p">,</span> <span class="s1">'vector_of_bones'</span><span class="p">,</span> <span class="s1">'vector_of_bones_out'</span><span class="p">,</span> <span class="s1">'vector_of_gears'</span><span class="p">,</span> <span class="s1">'vector_of_ints'</span><span class="p">,</span> <span class="s1">'vector_of_transform'</span><span class="p">,</span> <span class="s1">'vector_of_vector2D'</span><span class="p">,</span> <span class="s1">'vector_of_wheels'</span><span class="p">]</span>
+</code></pre></div>
+</details>
+
+<p><br></p>
+<h2 id="future-modifications">Future modifications</h2>
+<p>Additionally, if you make changes to the <code>PythonAPI</code> source and need to rebuild (<code>make PythonAPI</code> again) when using Conda you should reinstall the <code>.whl</code> file to ensure your changes will be reflected in the environment:
+  - ```bash
+    conda activate carla</p>
+<pre><code>pip install --no-deps --force-reinstall /PATH/TO/CARLA/PythonAPI/carla/dist/carla-YOUR_VERSION.whl
+```
+</code></pre>
+<h1 id="upgrading-dreyevr">Upgrading <code>DReyeVR</code></h1>
+<p>If you currently have an older version of <code>DReyeVR</code> installed and want to upgrade to a newer version, it is best to re-install DReyeVR from a fresh Carla repository. You can manually delete the <code>carla</code> repository and re-clone it directly (carefully ensuring the versions match) or use our provided scripts which attempt to reset the repository for you:</p>
+<details>
+<summary> Show instructions to use DReyeVR scripts to reset CARLA repo</summary>
+
+**IMPORTANT:** the `DReyeVR` clean script will overwrite and reset the Carla repository you specify, so make your backups now if you have any unstaged code. (`git reset --hard HEAD` and `git clean -fd` will be invoked, so if you commit your local changes they will be safe)
+
+<div class="highlight"><pre><span></span><code><span class="c1"># first go to CARLA and clean it so no old DReyeVR builds linger</span>
+<span class="nb">cd</span><span class="w"> </span>/PATH/TO/Carla/
+make<span class="w"> </span>clean
+
+<span class="c1"># it is a good idea to clean the Content/ directory which is not tracked by Carla's git system</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>Unreal/CarlaUE4/Content/
+
+<span class="c1"># re-install the Content fresh from Carla's servers</span>
+./Update.sh<span class="w"> </span><span class="c1"># Linux/Mac</span>
+Update.bat<span class="w">  </span><span class="c1"># Windows</span>
+
+<span class="c1"># next, go to DReyeVR and get the latest updates</span>
+<span class="nb">cd</span><span class="w"> </span>/PATH/TO/DReyeVR/
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span><span class="c1"># or dev, or whatever branch</span>
+
+<span class="c1"># next, run the DReyeVR-cleaner to automatically hard-reset the Carla repo</span>
+<span class="c1"># accept the prompt to hard-clean CARLA, note that this will reset tracked and remove untracked files</span>
+make<span class="w"> </span>clean<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>/PATH/TO/CARLA<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>/PATH/TO/SR<span class="w"> </span><span class="c1"># both args are optional</span>
+
+<span class="c1"># now, you can cleanly install DReyeVR over Carla again</span>
+make<span class="w"> </span>install<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>/PATH/TO/CARLA<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>/PATH/TO/SR<span class="w"> </span><span class="c1"># both args are optional</span>
+
+<span class="c1"># it's a good idea to check that the Carla repository has all the expected files</span>
+make<span class="w"> </span>check<span class="w"> </span><span class="nv">CARLA</span><span class="o">=</span>/PATH/TO/CARLA<span class="w"> </span><span class="nv">SR</span><span class="o">=</span>/PATH/TO/SR<span class="w"> </span><span class="c1"># both args are optional</span>
+
+<span class="c1"># finally, you can go back to Carla and rebuild</span>
+<span class="nb">cd</span><span class="w"> </span>/PATH/TO/Carla
+make<span class="w"> </span>PythonAPI
+make<span class="w"> </span>launch
+make<span class="w"> </span>package
+</code></pre></div>
+
+***
+
+As long as you have no errors in the previous sections, you should be able to just build the `Carla` project with our `DReyeVR` files as follows:
+
+</details>
+
+<p><br>
+<br></p>
+<h1 id="building-dreyevr-ue4">Building <code>DReyeVR</code> UE4</h1>
+<p>If you are not interested in using SRanipal or the LogitechWheelPlugin, you can disable these at compile-time by changing the variables in <code>Unreal/CarlaUE4/Source/CarlaUE4/CarlaUE4.Build.cs</code> to <code>false</code>:
+</p><div class="highlight"><pre><span></span><code><span class="w">  </span><span class="c1">/////////////////////////////////////////////////////////////</span>
+<span class="w">  </span><span class="c1">// Edit these variables to enable/disable features of DReyeVR</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">UseSRanipalPlugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">UseLogitechPlugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="c1">/////////////////////////////////////////////////////////////</span>
+<span class="w">  </span><span class="err">```</span>
+
+<span class="n">Finally</span><span class="p">,</span><span class="w"> </span><span class="n">open</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">project</span><span class="w"> </span><span class="n">directory</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">terminal</span><span class="w"> </span><span class="p">(</span><span class="n">Linux</span><span class="o">/</span><span class="n">Mac</span><span class="p">)</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="err">`</span><span class="n">Windows</span><span class="w"> </span><span class="n">x64</span><span class="w"> </span><span class="n">Native</span><span class="w"> </span><span class="n">Tools</span><span class="w"> </span><span class="n">Command</span><span class="w"> </span><span class="n">Prompt</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">VS</span><span class="w"> </span><span class="m">2019</span><span class="err">`</span><span class="w"> </span><span class="p">(</span><span class="n">Windows</span><span class="p">)</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">run</span><span class="p">:</span>
+<span class="err">```</span><span class="n">bash</span>
+<span class="n">make</span><span class="w"> </span><span class="n">PythonAPI</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">build</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">PythonAPI</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">LibCarla</span>
+
+<span class="n">make</span><span class="w"> </span><span class="n">launch</span><span class="w">     </span><span class="err">#</span><span class="w"> </span><span class="n">build</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">development</span><span class="w"> </span><span class="n">UE4</span><span class="w"> </span><span class="n">game</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">editor</span>
+
+<span class="n">make</span><span class="w"> </span><span class="n">package</span><span class="w">    </span><span class="err">#</span><span class="w"> </span><span class="n">build</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">optimized</span><span class="w"> </span><span class="n">UE4</span><span class="w"> </span><span class="n">packaged</span><span class="w"> </span><span class="n">game</span><span class="w"> </span><span class="p">(</span><span class="n">shipping</span><span class="p">)</span>
+</code></pre></div>
+<h1 id="running-dreyevr">Running <code>DReyeVR</code></h1>
+<p>With the shipping package built, run the Carla (with DReyeVR installed) executable in VR mode with:
+</p><div class="highlight"><pre><span></span><code><span class="c1"># on Unix</span>
+<span class="nb">cd</span><span class="w"> </span>/PATH/TO/CARLA/Dist/CARLA_Shipping_0.9.13-dirty/LinuxNoEditor/<span class="w"> </span><span class="c1"># or MacNoEditor on MacOS</span>
+./CarlaUE4.sh<span class="w"> </span>-vr
+
+<span class="c1"># on Windows x64 Visual C++ Toolset</span>
+<span class="nb">cd</span><span class="w"> </span><span class="se">\P</span>ATH<span class="se">\T</span>O<span class="se">\C</span>ARLA<span class="se">\B</span>uild<span class="se">\U</span>E4Carla<span class="se">\0</span>.9.13-dirty<span class="se">\W</span>indowsNoEditor<span class="se">\</span>
+CarlaUE4.exe<span class="w"> </span>-vr
+
+<span class="c1"># Optional flag: -quality-level=Low</span>
+</code></pre></div>
+<strong>NOTE:</strong> To greatly boost the framerates without losing much visual fidelity you can run with the additional argument <code>-quality-level=Low</code> which we modified from vanilla Carla to preserve the same rendering distance.
+<p><strong>NOTE 2</strong> You also don't necessarily NEED to run DReyeVR in VR. If you omit the <code>-vr</code> flag then you will be greeted with a flat-screen Carla game with the same features available for DReyeVR, just not in VR. </p>
+<p><br></p>
+<h1 id="now-what">Now what?</h1>
+<p>Now that you've successfully installed DReyeVR continue to <a href="../Usage/"><code>Usage.md</code></a> to learn how to use DReyeVR for your own VR driving research simulator.</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/template" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
